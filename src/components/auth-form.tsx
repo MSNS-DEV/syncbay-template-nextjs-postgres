@@ -59,12 +59,22 @@ export function AuthForm({ mode, action }: Props) {
   return (
     <form action={formAction} className="space-y-4" noValidate>
       {state.error ? (
-        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <p
+          role="alert"
+          className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200"
+        >
           {state.error}
         </p>
       ) : null}
       {signUp ? (
-        <Field name="name" label="Name" type="text" autoComplete="name" defaultValue={state.values?.name} error={errors.name} />
+        <Field
+          name="name"
+          label="Name"
+          type="text"
+          autoComplete="name"
+          defaultValue={state.values?.name}
+          error={errors.name}
+        />
       ) : null}
       <Field
         name="email"

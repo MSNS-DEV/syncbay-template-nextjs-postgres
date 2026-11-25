@@ -1,12 +1,7 @@
 "use client";
 
 import { useOptimistic, useRef, useState, useTransition } from "react";
-import {
-  createTaskAction,
-  deleteTaskAction,
-  setTaskStatusAction,
-  updateTaskAction,
-} from "@/app/actions/tasks";
+import { createTaskAction, deleteTaskAction, setTaskStatusAction, updateTaskAction } from "@/app/actions/tasks";
 import type { TaskView } from "@/lib/board";
 import { STATUS_LABEL, TASK_STATUSES, type TaskStatusSlug } from "@/lib/validation";
 
@@ -193,7 +188,10 @@ export function TaskBoard({ projectId, tasks, filter }: Props) {
       </section>
 
       {error ? (
-        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <p
+          role="alert"
+          className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200"
+        >
           {error}
         </p>
       ) : null}
@@ -247,13 +245,26 @@ function TaskItem({
             <label htmlFor={`${titleId}-edit`} className="label">
               Title
             </label>
-            <input id={`${titleId}-edit`} name="title" defaultValue={task.title} required maxLength={200} className="input" />
+            <input
+              id={`${titleId}-edit`}
+              name="title"
+              defaultValue={task.title}
+              required
+              maxLength={200}
+              className="input"
+            />
           </div>
           <div className="sm:col-span-2">
             <label htmlFor={`${titleId}-due`} className="label">
               Due date
             </label>
-            <input id={`${titleId}-due`} name="dueDate" type="date" defaultValue={task.dueDate ?? ""} className="input" />
+            <input
+              id={`${titleId}-due`}
+              name="dueDate"
+              type="date"
+              defaultValue={task.dueDate ?? ""}
+              className="input"
+            />
           </div>
           <div className="sm:col-span-6">
             <label htmlFor={`${titleId}-desc`} className="label">
@@ -282,7 +293,13 @@ function TaskItem({
   }
 
   return (
-    <li className="card p-4" aria-labelledby={titleId} data-testid="task" data-status={task.status} aria-busy={pending || undefined}>
+    <li
+      className="card p-4"
+      aria-labelledby={titleId}
+      data-testid="task"
+      data-status={task.status}
+      aria-busy={pending || undefined}
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -292,7 +309,10 @@ function TaskItem({
             >
               {task.title}
             </h3>
-            <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_BADGE[task.status]}`} data-testid="task-status">
+            <span
+              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_BADGE[task.status]}`}
+              data-testid="task-status"
+            >
               {STATUS_LABEL[task.status]}
             </span>
             {task.dueDate ? (
@@ -305,7 +325,9 @@ function TaskItem({
             ) : null}
           </div>
           {task.description ? (
-            <p className="text-sm whitespace-pre-line break-words text-zinc-700 dark:text-zinc-300">{task.description}</p>
+            <p className="text-sm whitespace-pre-line break-words text-zinc-700 dark:text-zinc-300">
+              {task.description}
+            </p>
           ) : null}
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label={`Actions for ${task.title}`}>

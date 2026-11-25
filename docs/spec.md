@@ -36,22 +36,22 @@ generated secret.
 
 ## Data model (Prisma, PostgreSQL 16)
 
-| Model | Fields |
-| --- | --- |
-| `User` | `id` cuid PK, `email` unique (stored lower-case), `name`, `passwordHash`, `createdAt` |
-| `Project` | `id` cuid PK, `name` (1–80), `ownerId` → `User` (cascade), `createdAt`, `updatedAt`; index `(ownerId, createdAt)` |
-| `Task` | `id` cuid PK, `projectId` → `Project` (cascade), `title` (1–200), `description` (≤ 2000, nullable), `status` enum `TODO`/`DOING`/`DONE`, `dueDate` date nullable, `createdAt`, `updatedAt`; index `(projectId, status)` |
+| Model     | Fields                                                                                                                                                                                                                  |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `User`    | `id` cuid PK, `email` unique (stored lower-case), `name`, `passwordHash`, `createdAt`                                                                                                                                   |
+| `Project` | `id` cuid PK, `name` (1–80), `ownerId` → `User` (cascade), `createdAt`, `updatedAt`; index `(ownerId, createdAt)`                                                                                                       |
+| `Task`    | `id` cuid PK, `projectId` → `Project` (cascade), `title` (1–200), `description` (≤ 2000, nullable), `status` enum `TODO`/`DOING`/`DONE`, `dueDate` date nullable, `createdAt`, `updatedAt`; index `(projectId, status)` |
 
 ## Routes
 
-| Route | Kind | Notes |
-| --- | --- | --- |
-| `/` | page | Landing page; signed-in users are redirected to `/projects` |
-| `/sign-in`, `/sign-up` | pages + Server Actions | Validation and rate-limit errors are shown inline |
-| `/projects` | page | List with per-status counts, create form |
-| `/projects/[id]` | page | Task board for one project, `?status=` filter, rename/delete project |
-| `/health` | route handler | `SELECT 1`; `200 {"status":"ok","checks":{"db":"ok"}}` or `503` |
-| `/api/auth/*` | Auth.js | Session, CSRF and sign-out endpoints |
+| Route                  | Kind                   | Notes                                                                |
+| ---------------------- | ---------------------- | -------------------------------------------------------------------- |
+| `/`                    | page                   | Landing page; signed-in users are redirected to `/projects`          |
+| `/sign-in`, `/sign-up` | pages + Server Actions | Validation and rate-limit errors are shown inline                    |
+| `/projects`            | page                   | List with per-status counts, create form                             |
+| `/projects/[id]`       | page                   | Task board for one project, `?status=` filter, rename/delete project |
+| `/health`              | route handler          | `SELECT 1`; `200 {"status":"ok","checks":{"db":"ok"}}` or `503`      |
+| `/api/auth/*`          | Auth.js                | Session, CSRF and sign-out endpoints                                 |
 
 Server Actions: `signUpAction`, `signInAction`, `signOutAction`, `createProject`,
 `renameProject`, `deleteProject`, `createTask`, `updateTask`, `setTaskStatus`,
@@ -73,17 +73,17 @@ signed-out visitors away from `/projects/*`.
 
 ## Environment variables
 
-| Variable | Required | Default | Purpose |
-| --- | --- | --- | --- |
-| `DATABASE_URL` | yes | — | PostgreSQL connection string |
-| `AUTH_SECRET` | yes | — | Signs session JWTs (32+ random bytes) |
-| `PORT` | no | `3000` | Listening port |
-| `HOSTNAME` | no | `0.0.0.0` | Listening address |
-| `SEED_DEMO_DATA` | no | `false` (`true` in `.env.example`) | Seed the demo user when the DB is empty |
-| `BRAND_NAME` | no | `Syncbay` | Name in the header |
-| `BRAND_LOGO_URL` | no | — | Logo image URL |
-| `BRAND_PRIMARY` | no | `#06b6d4` | Primary colour (hex) |
-| `LOG_LEVEL` | no | `info` | `debug` / `info` / `warn` / `error` |
+| Variable         | Required | Default                            | Purpose                                 |
+| ---------------- | -------- | ---------------------------------- | --------------------------------------- |
+| `DATABASE_URL`   | yes      | —                                  | PostgreSQL connection string            |
+| `AUTH_SECRET`    | yes      | —                                  | Signs session JWTs (32+ random bytes)   |
+| `PORT`           | no       | `3000`                             | Listening port                          |
+| `HOSTNAME`       | no       | `0.0.0.0`                          | Listening address                       |
+| `SEED_DEMO_DATA` | no       | `false` (`true` in `.env.example`) | Seed the demo user when the DB is empty |
+| `BRAND_NAME`     | no       | `Syncbay`                          | Name in the header                      |
+| `BRAND_LOGO_URL` | no       | —                                  | Logo image URL                          |
+| `BRAND_PRIMARY`  | no       | `#06b6d4`                          | Primary colour (hex)                    |
+| `LOG_LEVEL`      | no       | `info`                             | `debug` / `info` / `warn` / `error`     |
 
 ## Services
 

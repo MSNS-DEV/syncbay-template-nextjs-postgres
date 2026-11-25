@@ -59,7 +59,9 @@ export default async function HomePage() {
                 key={title}
                 className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2 dark:border-zinc-800"
               >
-                <span className={status === "Done" ? "text-zinc-500 line-through dark:text-zinc-400" : ""}>{title}</span>
+                <span className={status === "Done" ? "text-zinc-500 line-through dark:text-zinc-400" : ""}>
+                  {title}
+                </span>
                 <span
                   className={
                     status === "Doing"

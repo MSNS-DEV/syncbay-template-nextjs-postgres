@@ -58,7 +58,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <nav aria-label="Main" className="flex items-center gap-2 text-sm">
               {user ? (
                 <>
-                  <Link href="/projects" className="rounded-lg px-3 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                  <Link
+                    href="/projects"
+                    className="rounded-lg px-3 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  >
                     Projects
                   </Link>
                   <span className="hidden text-zinc-600 sm:inline dark:text-zinc-400" data-testid="current-user">
@@ -72,7 +75,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </>
               ) : (
                 <>
-                  <Link href="/sign-in" className="rounded-lg px-3 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                  <Link
+                    href="/sign-in"
+                    className="rounded-lg px-3 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  >
                     Sign in
                   </Link>
                   <Link href="/sign-up" className="btn-primary">

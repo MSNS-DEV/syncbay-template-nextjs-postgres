@@ -13,9 +13,7 @@
 @theme inline {
   --color-brand: var(--brand-primary);
   --color-brand-contrast: var(--brand-contrast);
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html {

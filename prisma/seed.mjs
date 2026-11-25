@@ -29,7 +29,12 @@ try {
               create: [
                 { title: "Pick the new logo", status: "DONE", description: "Two finalists from the design review." },
                 { title: "Write launch announcement", status: "DOING", dueDate: due(3) },
-                { title: "Migrate pricing page", status: "TODO", dueDate: due(7), description: "Keep the old URLs working with redirects." },
+                {
+                  title: "Migrate pricing page",
+                  status: "TODO",
+                  dueDate: due(7),
+                  description: "Keep the old URLs working with redirects.",
+                },
                 { title: "Set up status page", status: "TODO" },
               ],
             },

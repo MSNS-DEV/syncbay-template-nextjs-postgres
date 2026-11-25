@@ -14,8 +14,7 @@ import {
 } from "@/lib/validation";
 
 export type TaskResult<T = undefined> =
-  | { ok: true; data: T }
-  | { ok: false; error: string; fieldErrors?: Record<string, string> };
+  { ok: true; data: T } | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
 async function guarded<T>(fn: () => Promise<TaskResult<T>>): Promise<TaskResult<T>> {
   try {

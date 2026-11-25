@@ -31,7 +31,11 @@ for (const [method, level] of [
 ]) {
   console[method] = (...args) => {
     const err = args.find((a) => a instanceof Error);
-    log(level, format(...args.filter((a) => a !== err)) || err?.message || "", err ? { err: { name: err.name, message: err.message, stack: err.stack } } : {});
+    log(
+      level,
+      format(...args.filter((a) => a !== err)) || err?.message || "",
+      err ? { err: { name: err.name, message: err.message, stack: err.stack } } : {},
+    );
   };
 }
 
