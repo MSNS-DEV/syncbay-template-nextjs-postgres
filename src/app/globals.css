@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Dark mode follows the `dark` class on <html>, set before paint from the
+   saved choice or prefers-color-scheme (see app/layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-primary: #06b6d4;
+  --brand-contrast: #000000;
+  --brand-name: "Syncbay";
+}
+
+@theme inline {
+  --color-brand: var(--brand-primary);
+  --color-brand-contrast: var(--brand-contrast);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Component classes (usable with @apply and variants). */
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-brand-contrast hover:brightness-95;
+}
+
+@utility btn-secondary {
+  @apply btn border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800;
+}
+
+@utility btn-danger {
+  @apply btn bg-red-700 text-white hover:bg-red-800;
+}
+
+@utility input {
+  @apply block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-400 aria-invalid:border-red-600 dark:aria-invalid:border-red-400;
+}
+
+@utility label {
+  @apply mb-1 block text-sm font-medium text-zinc-800 dark:text-zinc-200;
+}
+
+@utility field-error {
+  @apply mt-1 text-sm text-red-700 dark:text-red-400;
+}
+
+@utility card {
+  @apply rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900;
+}
+
+@utility link {
+  @apply font-medium text-zinc-900 underline decoration-brand decoration-2 underline-offset-4 hover:decoration-4 dark:text-zinc-100;
+}
