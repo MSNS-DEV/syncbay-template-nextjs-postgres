@@ -1,0 +1,7 @@
+{
+  "imageSizeMB": 305.2,
+  "idleMemMB": 50.6,
+  "coldStartMs": 2769,
+  "measuredAt": "2026-11-26",
+  "dockerBaseImages": ["node:22-alpine3.22", "alpine:3.22", "postgres:16-alpine"]
+}

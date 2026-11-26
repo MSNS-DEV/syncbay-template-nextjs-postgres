@@ -223,7 +223,4 @@ test("screenshots", async ({ page }) => {
   await page.getByRole("link", { name: /Website relaunch/ }).click();
   await expect(page.getByTestId("task").first()).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/board.png` });
-  await setTheme(page, "dark");
-  await page.screenshot({ path: `${SHOTS}/board-dark.png` });
-  await setTheme(page, "light");
 });
