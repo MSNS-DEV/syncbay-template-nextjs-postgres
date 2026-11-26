@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.github
+docs
+e2e
+tests
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.md
+Dockerfile
+compose.yaml
