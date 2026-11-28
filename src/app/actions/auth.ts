@@ -7,7 +7,7 @@ import { clientIp } from "@/lib/client-ip";
 import { getDb } from "@/lib/db";
 import { logger } from "@/lib/logger";
 import { hashPassword } from "@/lib/password";
-import { authKey, limiters, retryMessage } from "@/lib/rate-limit";
+import { limiters, retryMessage } from "@/lib/rate-limit";
 import { fieldErrors, formToObject, signInSchema, signUpSchema } from "@/lib/validation";
 
 export interface AuthFormState {
@@ -46,7 +46,8 @@ export async function signUpAction(_prev: AuthFormState, form: FormData): Promis
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error), values };
   const { name, email, password } = parsed.data;
 
-  const limit = limiters().signUp.hit(authKey(clientIp(await headers()), email));
+  // Per IP only: keying on the email too would let a script sign up unlimited accounts.
+  const limit = limiters().signUp.hit(clientIp(await headers()));
   if (!limit.allowed) return { error: retryMessage(limit.retryAfterMs), values };
 
   const db = getDb();

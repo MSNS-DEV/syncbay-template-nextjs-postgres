@@ -42,8 +42,10 @@ describe("withPoolLimit", () => {
 });
 
 describe("clientIp", () => {
-  it("uses the first X-Forwarded-For hop", () => {
-    expect(clientIp(new Headers({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" }))).toBe("203.0.113.7");
+  it("uses the right-most X-Forwarded-For hop", () => {
+    // The right-most hop is the one the nearest proxy appended; earlier hops are client-supplied.
+    expect(clientIp(new Headers({ "x-forwarded-for": "10.0.0.1, 203.0.113.7" }))).toBe("203.0.113.7");
+    expect(clientIp(new Headers({ "x-forwarded-for": "spoofed, 198.51.100.9 " }))).toBe("198.51.100.9");
     expect(clientIp(new Headers({ "x-real-ip": "198.51.100.2" }))).toBe("198.51.100.2");
     expect(clientIp(new Headers())).toBe("unknown");
   });

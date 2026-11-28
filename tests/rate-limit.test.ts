@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authKey, retryMessage, SlidingWindowLimiter } from "@/lib/rate-limit";
+import { authKey, emailKey, limiters, retryMessage, SlidingWindowLimiter } from "@/lib/rate-limit";
 
 describe("SlidingWindowLimiter", () => {
   it("allows up to the limit inside the window, then blocks", () => {
@@ -48,6 +48,19 @@ describe("SlidingWindowLimiter", () => {
 describe("authKey", () => {
   it("combines IP and normalised email", () => {
     expect(authKey("1.2.3.4", "  Ada@Example.com ")).toBe("1.2.3.4|ada@example.com");
+  });
+});
+
+describe("limiters", () => {
+  it("caps sign-ins per account even when the IP changes on every attempt", () => {
+    const { signIn, signInAccount } = limiters();
+    let blocked = 0;
+    for (let i = 0; i < 25; i++) {
+      const ipOk = signIn.hit(authKey(`10.0.${i}.1`, "victim@example.com")).allowed;
+      const accountOk = signInAccount.hit(emailKey("Victim@Example.com")).allowed;
+      if (!ipOk || !accountOk) blocked++;
+    }
+    expect(blocked).toBe(5);
   });
 });
 

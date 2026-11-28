@@ -24,9 +24,10 @@ generated secret.
 - **Authorization:** every read and write is scoped by the signed-in user's id
   in the query itself (`where: { id, ownerId }`). A foreign or unknown id is a
   404, never a 403, so ids cannot be probed.
-- **Rate limiting:** sign-in and sign-up use an in-memory sliding window keyed by
-  client IP + email (5 attempts / 15 min for sign-in, 5 / hour for sign-up per
-  IP+email). Writes are limited per user (120 / min).
+- **Rate limiting:** in-memory sliding windows. Sign-in: 5 attempts / 15 min per
+  client IP + email and 20 / 15 min per email from any IP. Sign-up: 5 / hour per
+  client IP. The client IP is the right-most `X-Forwarded-For` hop (the one the
+  nearest proxy appended). Writes are limited per user (120 / min).
 - **Demo data:** with `SEED_DEMO_DATA=true` and an empty `User` table, start-up
   creates `demo@syncbay.app` / `demo-password` with a sample project.
 - **Branding:** `BRAND_NAME`, `BRAND_LOGO_URL`, `BRAND_PRIMARY`

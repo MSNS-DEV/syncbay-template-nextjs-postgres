@@ -49,17 +49,32 @@ export class SlidingWindowLimiter {
 
 /** Key for auth limiters: client IP + normalised email. */
 export function authKey(ip: string, email: string): string {
-  return `${ip}|${email.trim().toLowerCase()}`;
+  return `${ip}|${emailKey(email)}`;
+}
+
+/** Key for the per-account limiter: the normalised email alone, whatever the IP. */
+export function emailKey(email: string): string {
+  return email.trim().toLowerCase();
 }
 
 const globalForLimits = globalThis as unknown as {
-  __limiters?: { signIn: SlidingWindowLimiter; signUp: SlidingWindowLimiter; writes: SlidingWindowLimiter };
+  __limiters?: {
+    signIn: SlidingWindowLimiter;
+    signInAccount: SlidingWindowLimiter;
+    signUp: SlidingWindowLimiter;
+    writes: SlidingWindowLimiter;
+  };
 };
 
-/** Process-wide limiters: 5 sign-ins / 15 min, 5 sign-ups / hour, 120 writes / min. */
+/**
+ * Process-wide limiters: 5 sign-ins / 15 min per IP + email, 20 sign-ins / 15 min
+ * per email from any IP (so rotating IPs cannot brute-force one account),
+ * 5 sign-ups / hour per IP (whatever the email), 120 writes / min per user.
+ */
 export function limiters() {
   globalForLimits.__limiters ??= {
     signIn: new SlidingWindowLimiter(5, 15 * 60_000),
+    signInAccount: new SlidingWindowLimiter(20, 15 * 60_000),
     signUp: new SlidingWindowLimiter(5, 60 * 60_000),
     writes: new SlidingWindowLimiter(120, 60_000),
   };

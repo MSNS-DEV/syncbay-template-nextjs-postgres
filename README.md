@@ -13,7 +13,7 @@ A production-ready task board on Next.js 16 Server Components and Server Actions
 - **Tasks:** title, description, status (to do / doing / done) and due date. Change status in one click, edit, delete, and filter by status. Overdue tasks are highlighted.
 - **Optimistic UI:** status changes, new tasks and deletes show immediately (`useOptimistic`) and are confirmed by the Server Action.
 - **Private by default:** every query carries the signed-in user's id in its `WHERE` clause. Another user's project URL answers 404.
-- **Rate limits:** sliding window per IP + email for sign-in (5 / 15 min) and sign-up (5 / hour), 120 writes / min per user.
+- **Rate limits:** sliding windows for sign-in (5 / 15 min per IP + email, 20 / 15 min per email from any IP), sign-up (5 / hour per IP) and writes (120 / min per user).
 - **Operations:** `GET /health`, one JSON log line per request, graceful shutdown on SIGTERM, migrations at start-up, optional demo data.
 - **Security headers:** CSP with a per-request nonce, `frame-ancestors 'none'`, `nosniff`, strict referrer policy. Server Actions check the `Origin` header (CSRF) and every input is validated with zod.
 - **UI:** accessible forms (labels, inline errors, focus rings), responsive from 360 px, dark mode that follows the OS with a toggle, and branding via `BRAND_*` variables.

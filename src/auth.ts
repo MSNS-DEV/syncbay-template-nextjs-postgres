@@ -4,7 +4,7 @@ import { getDb } from "@/lib/db";
 import { clientIp } from "@/lib/client-ip";
 import { logger } from "@/lib/logger";
 import { verifyPassword } from "@/lib/password";
-import { authKey, limiters } from "@/lib/rate-limit";
+import { authKey, emailKey, limiters } from "@/lib/rate-limit";
 import { signInSchema } from "@/lib/validation";
 
 export class RateLimitedSignIn extends CredentialsSignin {
@@ -39,7 +39,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const { email, password } = parsed.data;
         const key = authKey(clientIp(request.headers), email);
         const limit = limiters().signIn.hit(key);
-        if (!limit.allowed) {
+        const account = limiters().signInAccount.hit(emailKey(email));
+        if (!limit.allowed || !account.allowed) {
           logger.warn("sign-in rate limited", { retryAfterMs: limit.retryAfterMs });
           throw new RateLimitedSignIn();
         }
@@ -50,6 +51,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const ok = await verifyPassword(password, user?.passwordHash ?? null);
         if (!user || !ok) return null;
         limiters().signIn.reset(key);
+        limiters().signInAccount.reset(emailKey(email));
         return { id: user.id, name: user.name, email: user.email };
       },
     }),
