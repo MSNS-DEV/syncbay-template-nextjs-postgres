@@ -2,7 +2,13 @@
 
 A production-ready task board on Next.js 16 Server Components and Server Actions, Auth.js and Prisma with PostgreSQL 16. Run it with one command, or deploy it in one click.
 
-![Task board](docs/screenshots/board.png)
+[![CI](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/MSNS-DEV/syncbay-template-nextjs-postgres)](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/releases)
+[![GitHub stars](https://img.shields.io/github/stars/MSNS-DEV/syncbay-template-nextjs-postgres?style=flat)](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/stargazers)
+[![Discussions](https://img.shields.io/github/discussions/MSNS-DEV/syncbay-template-nextjs-postgres)](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/discussions)
+
+![Home page in light mode](docs/screenshots/home-light.png)
 
 [![Deploy to Syncbay](https://syncbay.app/button.svg)](https://syncbay.app/new?template=MSNS-DEV/syncbay-template-nextjs-postgres)
 
@@ -18,9 +24,9 @@ A production-ready task board on Next.js 16 Server Components and Server Actions
 - **Security headers:** CSP with a per-request nonce, `frame-ancestors 'none'`, `nosniff`, strict referrer policy. Server Actions check the `Origin` header (CSRF) and every input is validated with zod.
 - **UI:** accessible forms (labels, inline errors, focus rings), responsive from 360 px, dark mode that follows the OS with a toggle, and branding via `BRAND_*` variables.
 
-| Light                                           | Dark                                          |
-| ----------------------------------------------- | --------------------------------------------- |
-| ![Home, light](docs/screenshots/home-light.png) | ![Home, dark](docs/screenshots/home-dark.png) |
+| Task board                                | Dark                                          |
+| ----------------------------------------- | --------------------------------------------- |
+| ![Task board](docs/screenshots/board.png) | ![Home, dark](docs/screenshots/home-dark.png) |
 
 ## Quick start
 
@@ -102,9 +108,29 @@ APP_PORT=3000 npm run test:e2e              # Playwright (Chromium)
 
 The end-to-end suite covers health, security headers, sign up → create project → add task → move to done → filter → edit → delete, invalid sign-up, wrong password, another user opening your project (404), the signed-out redirect and dark mode. It also writes the screenshots in `docs/screenshots/`. CI (`.github/workflows/ci.yml`) runs all of this on every push and pull request.
 
+## Measured footprint
+
+Measured on 2026-11-26 with Docker 29 on Linux; the raw numbers are in [`docs/metrics.json`](docs/metrics.json). Your hardware will give different numbers.
+
+| Metric                                 | Value                                                     |
+| -------------------------------------- | --------------------------------------------------------- |
+| Image size (`docker image inspect`)    | 305.2 MB                                                  |
+| Idle memory, app container             | 50.6 MB                                                   |
+| Cold start until `/health` answers 200 | 2,769 ms (2.8 s)                                          |
+| Base images                            | `node:22-alpine3.22`, `alpine:3.22`, `postgres:16-alpine` |
+
+Image size is `docker image inspect --format '{{.Size}}'` divided by 10⁶. Idle memory is `docker stats --no-stream` for the app container after the stack is healthy, five requests and 60 s of idle time. Cold start is the time from `docker compose up -d app`, with the database services already healthy, until `/health` answers 200.
+
 ## Deploy on Syncbay
 
 Click **Deploy to Syncbay** above. Syncbay reads [`syncbay.json`](syncbay.json): it provisions PostgreSQL into `DATABASE_URL`, generates `AUTH_SECRET`, builds the Dockerfile, checks `/health` and routes traffic to port 3000. Set `SEED_DEMO_DATA=false` for a real workspace.
+
+## Community
+
+- **Questions and ideas:** [Discussions](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/discussions). Ask in Q&A, and share what you built in Show and tell.
+- **Bugs and feature requests:** [open an issue](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/issues/new/choose). New here? Try a [good first issue](https://github.com/MSNS-DEV/syncbay-template-nextjs-postgres/labels/good%20first%20issue).
+- **Contributing:** read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+- **Security:** report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
