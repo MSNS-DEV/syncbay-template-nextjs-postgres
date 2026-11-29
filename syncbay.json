@@ -5,16 +5,37 @@
   "description": "Team task board on Next.js 16 Server Actions, Auth.js and Prisma with PostgreSQL 16.",
   "port": 3000,
   "healthcheckPath": "/health",
-  "services": [{ "type": "postgres", "env": "DATABASE_URL" }],
+  "services": [
+    {
+      "type": "postgres",
+      "env": "DATABASE_URL"
+    }
+  ],
   "env": [
-    { "key": "AUTH_SECRET", "description": "Signs session tokens (Auth.js)", "generate": "secret" },
+    {
+      "key": "AUTH_SECRET",
+      "description": "Signs session tokens (Auth.js)",
+      "generate": "secret"
+    },
     {
       "key": "SEED_DEMO_DATA",
-      "description": "Create demo@syncbay.app / demo-password with a sample project when the database is empty",
-      "default": "true"
+      "description": "Create the public demo account (demo@syncbay.app / demo-password) on an empty database. Off for deploys; turn on only for a throwaway demo.",
+      "default": "false"
     },
-    { "key": "BRAND_NAME", "description": "Name shown in the header", "default": "Syncbay" },
-    { "key": "BRAND_LOGO_URL", "description": "Optional logo image URL", "default": "" },
-    { "key": "BRAND_PRIMARY", "description": "Primary colour (hex)", "default": "#06b6d4" }
+    {
+      "key": "BRAND_NAME",
+      "description": "Name shown in the header",
+      "default": "Syncbay"
+    },
+    {
+      "key": "BRAND_LOGO_URL",
+      "description": "Optional logo image URL",
+      "default": ""
+    },
+    {
+      "key": "BRAND_PRIMARY",
+      "description": "Primary colour (hex)",
+      "default": "#06b6d4"
+    }
   ]
 }

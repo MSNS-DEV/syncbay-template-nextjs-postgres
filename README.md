@@ -28,7 +28,7 @@ A production-ready task board on Next.js 16 Server Components and Server Actions
 docker compose up
 ```
 
-Open <http://localhost:3000>. With the default `SEED_DEMO_DATA=true` you can sign in as **`demo@syncbay.app` / `demo-password`** (created only when the database has no users). Change the host port with `APP_PORT=8080 docker compose up`.
+Open <http://localhost:3000>. With the default `SEED_DEMO_DATA=true` you can sign in as **`demo@syncbay.app` / `demo-password`** (created only when the database has no users). Deploys on Syncbay default to `SEED_DEMO_DATA=false`, so a public instance never has a known login. Change the host port with `APP_PORT=8080 docker compose up`.
 
 Migrations run automatically when the app container starts. `docker compose down -v` removes the database volume.
 
